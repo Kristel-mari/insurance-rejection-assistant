@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Insurance Rejection Assistant</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fb;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: white;
+            padding: 25px 30px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        .header p {
+            margin-top: 8px;
+            font-size: 15px;
+            opacity: 0.9;
+        }
+
+        .body {
+            padding: 30px;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 14px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            margin-top: 10px;
+            background: #f9fafb;
+            transition: 0.2s;
+        }
+
+        textarea:focus {
+            border-color: #2563eb;
+            background: white;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+        }
+
+        button {
+            margin-top: 18px;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: none;
+            background-color: #2563eb;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            background: #f8fbff;
+            border: 1px solid #dbeafe;
+        }
+
+        .result h2 {
+            margin-bottom: 8px;
+            font-size: 18px;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .result p {
+            margin: 0 0 20px 0;
+            font-size: 22px;
+            font-weight: bold;
+            color: #111827;
+        }
+
+        .suggestion {
+            font-size: 16px !important;
+            font-weight: normal !important;
+            line-height: 1.5;
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="card">
+
+            <div class="header">
+                <h1>Insurance Rejection Assistant</h1>
+                <p>Analyze pharmacy claim rejections and identify the issue with a recommended next step</p>
+            </div>
+
+            <div class="body">
+                <form method="POST" id="rejectionForm">
+
+                    <label for="rejection_text">Paste rejection text:</label>
+
+                    <textarea id="rejection_text" name="rejection_text"
+                        placeholder="Type rejections like: Refill too soon, DUR, product/service not covered, etc...">{{ entered_text }}</textarea>
+
+                    <button type="submit">Analyze</button>
+                </form>
+
+                {% if prediction %}
+                <div class="result">
+
+                    <h2>Predicted Category</h2>
+                    <p>{{ prediction }}</p>
+
+                    <h2>Suggested Next Step</h2>
+                    <p class="suggestion">{{ suggestion }}</p>
+
+                    <div class="footer">
+                        Use alongside payer policy and pharmacy workflow for best results.
+                    </div>
+
+                </div>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const textarea = document.getElementById("rejection_text");
+        const form = document.getElementById("rejectionForm");
+
+        textarea.addEventListener("keydown", function(event) {
+            if (event.key === "Enter" && !event.shiftKey) {
+                event.preventDefault();
+                form.submit();
+            }
+        });
+    </script>
+
+</body>
+</html>

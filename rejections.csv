@@ -1,0 +1,12 @@
+rejection_text,category,solution
+"PA required for this medication",Prior Authorization Needed,"Check prior authorization guidelines and choose correct PA number"
+"Non formulary",Not Covered,"Check for exception code or cash out"
+"Refill too soon",Refill Too Soon,"Verify last fill date and explain refill timing to patient"
+"Member not eligible",Patient Not Eligible,"Verify insurance status and eligibility dates"
+"NDC not covered",NDC Issue,"Try alternate covered NDC or package size"
+"Quantity exceeds plan limit",Quantity Limit,"If Medi-cal request TAR for limitation or else check day supply or quantity limitations to make sure they’re accurate"
+"Duplicate claim",Duplicate Claim,"Check same day paid claim and reverse if needed"
+"TAR required",TAR Required,"Submit TAR with supporting information or contact MD to change to a Med-cal formulary alternative"
+"Product/service not covered",Not Covered,"Cash out. Not a covered product through insurance"
+"Invalid product/service id",NDC Issue,"Verify NDC or if this is unit dose"
+"DUR reject",DUR Reject,"Check DUR code list and apply in the DUR code field if applicable"

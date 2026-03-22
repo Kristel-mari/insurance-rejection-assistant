@@ -53,6 +53,7 @@ Future improvements:
 - Integrate LLM for enhanced explanations
 
   This project is inspired by real pharmacy workflows and insurance claim processing challenges, including prior authorizations, formulary restrictions, and claim rejections. Built as part of a healthcare + data analytics learning project.
-  <img width="3840" height="2040" alt="image" src="https://github.com/user-attachments/assets/ed98ecf0-420e-4fd2-8a49-8e2f2fac56c2" />
+<img width="3741" height="1743" alt="image" src="https://github.com/user-attachments/assets/872bfb2d-2dbd-4fa1-b303-8299fc4de2ba" />
+
 
 
